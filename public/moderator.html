@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Culah IPL Auction · Moderator</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    body { padding: 16px; }
+    .login { max-width: 400px; margin: 10vh auto 0; }
+    .login form { display: flex; flex-direction: column; gap: 14px; margin-top: 18px; }
+    .login h1 { font-size: 24px; margin-top: 16px; }
+    .err { color: #fecaca; font-weight: 600; min-height: 1.2em; }
+
+    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+    .topbar .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+    .col { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+    @media (max-width: 1000px) { .grid { grid-template-columns: minmax(0, 1fr); } }
+    .card h2 { font-size: 15px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+
+    .live .pname { font-size: 32px; font-weight: 900; line-height: 1.1; overflow-wrap: anywhere; }
+    .live .meta { color: var(--muted); margin-top: 4px; }
+    .live .stats { display: grid; grid-template-columns: 1fr auto; gap: 12px; margin: 16px 0; padding: 14px; background: rgba(4, 8, 23, .55); border-radius: 12px; border: 1px solid var(--line); }
+    .live .amt { font-size: 34px; font-weight: 900; color: var(--gold); }
+    .live .timer { font-size: 40px; font-weight: 900; text-align: right; }
+    .live .timer.low { color: var(--red); }
+    .controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .controls.secondary { grid-template-columns: repeat(3, 1fr); margin-top: 8px; }
+    .controls button { padding: 0 8px; }
+    .result-line { margin-top: 12px; padding: 12px; border-radius: 10px; font-weight: 700; }
+    .result-line.sold { background: rgba(20, 83, 45, .6); border: 1px solid var(--green); }
+    .result-line.unsold { background: rgba(127, 29, 29, .5); border: 1px solid var(--red); }
+
+    .log { max-height: 320px; overflow: auto; }
+    .log tr.voided td { opacity: .45; text-decoration: line-through; }
+    .scroll { max-height: 460px; overflow: auto; }
+
+    .join-box { display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: center; }
+    .join-box img { width: 132px; height: 132px; border-radius: 10px; background: #fff; padding: 4px; }
+    .join-box code { font-size: 15px; color: var(--gold-2); word-break: break-all; }
+    .urls { font-size: 13px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .form-grid .full { grid-column: 1 / -1; }
+    .switch { display: flex; align-items: center; gap: 10px; min-height: 48px; cursor: pointer; color: var(--text); font-size: 15px; margin: 0; }
+    .switch input { width: 22px; height: 22px; min-height: 0; accent-color: var(--gold); }
+    .inline { display: flex; gap: 8px; align-items: flex-end; }
+    .inline > div { flex: 1; }
+    .hint { font-size: 13px; color: var(--muted); margin-top: 4px; }
+
+    .status { font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 99px; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap; }
+    .status.pending { background: var(--navy-700); color: var(--muted); }
+    .status.sold { background: #14532d; color: #bbf7d0; }
+    .status.unsold, .status.skipped { background: #7f1d1d; color: #fecaca; }
+    .status.live { background: var(--gold); color: #1b1300; }
+    .row-actions { display: flex; gap: 4px; justify-content: flex-end; }
+    .row-actions button { min-height: 32px; padding: 0 9px; font-size: 13px; }
+    tr.current td { background: rgba(245, 184, 33, .1); }
+
+    .preview-box { margin-top: 12px; border: 1px dashed var(--gold-dim); border-radius: 12px; padding: 12px; }
+    .warn { color: #fde68a; font-size: 13px; margin: 6px 0; }
+    .danger-zone { border-color: #7f1d1d; }
+
+    dialog { background: var(--navy-800); color: var(--text); border: 1px solid var(--line); border-radius: 16px; padding: 20px; width: min(440px, calc(100vw - 32px)); }
+    dialog::backdrop { background: rgba(0, 0, 0, .6); }
+    dialog h3 { margin-bottom: 14px; }
+    dialog form { display: flex; flex-direction: column; gap: 12px; }
+    dialog .btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 6px; }
+  </style>
+</head>
+<body>
+  <!-- Login -->
+  <section id="login-view" class="card login" hidden>
+    <div class="brand">
+      <div class="brand-mark">CA</div>
+      <div><div class="brand-title">Culah IPL Auction</div><div class="brand-sub">Commerce Association</div></div>
+    </div>
+    <h1>Moderator login</h1>
+    <form id="login-form" autocomplete="off">
+      <div><label for="login-id">Login ID</label><input id="login-id" required autocapitalize="off"></div>
+      <div><label for="login-pw">Password</label><input id="login-pw" type="password" required></div>
+      <button class="primary" type="submit">Log in</button>
+      <div id="login-err" class="err"></div>
+    </form>
+  </section>
+
+  <!-- Dashboard -->
+  <div id="app" hidden>
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-mark">CA</div>
+        <div><div class="brand-title">Culah IPL Auction · Moderator</div><div class="brand-sub" id="summary"></div></div>
+      </div>
+      <div class="actions">
+        <a class="btn" href="/screen" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;text-decoration:none">Open big screen</a>
+        <button id="export-btn">Export results (.xlsx)</button>
+        <button id="logout-btn" class="ghost">Log out</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="col">
+        <!-- Live control -->
+        <section class="card live">
+          <h2><span>Live auction</span><span id="phase-pill" class="pill"><span class="dot"></span><span id="phase-text"></span></span></h2>
+          <div class="muted" id="cur-label">Up next</div>
+          <div class="pname" id="cur-name">—</div>
+          <div class="meta" id="cur-meta"></div>
+          <div class="stats">
+            <div>
+              <div class="muted" id="high-label">Highest bid</div>
+              <div class="amt num" id="high-amt">—</div>
+              <div id="high-team" style="font-weight:700"></div>
+            </div>
+            <div class="timer num" id="timer"></div>
+          </div>
+          <div class="controls">
+            <button class="success" data-act="start">▶ Start bidding</button>
+            <button class="danger" data-act="stop">■ Stop bidding</button>
+            <button data-act="pause" id="pause-btn">⏸ Pause</button>
+            <button class="primary" data-act="confirm">✔ Confirm sale</button>
+            <button data-act="unsold">✖ Mark unsold</button>
+            <button class="success" data-act="next">⏭ Next player</button>
+          </div>
+          <div class="controls secondary">
+            <button class="small" data-act="skip">Skip player</button>
+            <button class="small" data-act="undo">↶ Undo last sale</button>
+            <button class="small" id="mode-btn">Screen: full</button>
+          </div>
+          <div id="result-line" class="result-line" hidden></div>
+        </section>
+
+        <!-- Bid log -->
+        <section class="card">
+          <h2><span>Bid log</span><span class="muted" id="log-count" style="text-transform:none;letter-spacing:0"></span></h2>
+          <div class="log">
+            <table>
+              <thead><tr><th>Time</th><th>Player</th><th>Team</th><th class="r">Amount</th></tr></thead>
+              <tbody id="log-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Players -->
+        <section class="card">
+          <h2><span>Players</span><span class="muted" id="player-counts" style="text-transform:none;letter-spacing:0"></span></h2>
+          <div class="inline">
+            <div>
+              <label for="file-input">Upload player list (.xlsx or .csv)</label>
+              <input id="file-input" type="file" accept=".xlsx,.xls,.csv" style="padding-top:11px">
+            </div>
+            <button id="preview-btn">Preview</button>
+          </div>
+          <div class="hint">Columns: Player Name (required), Base Price, Role, Team/Country. Prices can be numbers or like "2 Cr" / "50 L". Players are auctioned in file order.</div>
+          <div id="preview-box" class="preview-box" hidden></div>
+
+          <div class="scroll" style="margin-top:14px">
+            <table>
+              <thead><tr><th>#</th><th>Player</th><th>Role</th><th class="r">Base</th><th>Status</th><th class="r"></th></tr></thead>
+              <tbody id="players-body"></tbody>
+            </table>
+          </div>
+          <div style="margin-top:12px"><button id="add-player-btn" class="small">+ Add player</button></div>
+        </section>
+      </div>
+
+      <div class="col">
+        <!-- Join -->
+        <section class="card">
+          <h2>Teams join here</h2>
+          <div class="join-box">
+            <img id="qr" alt="QR code to the team page">
+            <div>
+              <code id="team-url">…</code>
+              <div class="urls" id="all-urls"></div>
+              <label class="switch" style="margin-top:6px"><input type="checkbox" id="lock-reg"> Lock new team registrations</label>
+            </div>
+          </div>
+        </section>
+
+        <!-- Teams -->
+        <section class="card">
+          <h2><span>Teams</span><span class="muted" id="team-count" style="text-transform:none;letter-spacing:0"></span></h2>
+          <div class="inline" style="margin-bottom:12px">
+            <div>
+              <label for="default-wallet">Default wallet for new teams (₹)</label>
+              <input id="default-wallet" class="num" inputmode="numeric" placeholder="e.g. 1000000000 or 100 Cr">
+              <div class="hint" id="default-wallet-hint"></div>
+            </div>
+            <button id="save-wallet-btn">Save</button>
+            <button id="apply-wallet-btn" class="small" title="Set every team's wallet to the default">Apply to all</button>
+          </div>
+          <div class="scroll">
+            <table>
+              <thead><tr><th>Team</th><th class="r">Wallet</th><th class="r">Spent</th><th class="r">Left</th><th class="r">#</th><th class="r"></th></tr></thead>
+              <tbody id="teams-body"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Settings -->
+        <section class="card">
+          <h2>Settings</h2>
+          <form id="settings-form" class="form-grid">
+            <div><label for="s-timer">Bid timer (seconds)</label><input id="s-timer" class="num" type="number" min="5" max="600" step="1"></div>
+            <div><label for="s-inc">Minimum increment (₹)</label><input id="s-inc" class="num" inputmode="numeric"><div class="hint" id="s-inc-hint"></div></div>
+            <label class="switch full"><input type="checkbox" id="s-reset"> A new bid restarts the timer</label>
+            <label class="switch full"><input type="checkbox" id="s-panel"> Show team purses on the big screen</label>
+            <div class="full"><button class="primary" type="submit">Save settings</button></div>
+          </form>
+        </section>
+
+        <!-- Danger -->
+        <section class="card danger-zone">
+          <h2>Reset</h2>
+          <p class="muted" style="margin-top:0">Clears all bids and sales and restores every wallet. Can't be undone. Export results first.</p>
+          <label class="switch"><input type="checkbox" id="wipe-all"> Also delete all teams and players</label>
+          <div class="inline">
+            <div><label for="reset-confirm">Type RESET to confirm</label><input id="reset-confirm" autocomplete="off"></div>
+            <button id="reset-btn" class="danger">Reset auction</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <dialog id="edit-dialog">
+    <h3 id="dlg-title">Edit</h3>
+    <form id="dlg-form" method="dialog">
+      <div id="dlg-fields"></div>
+      <div id="dlg-err" class="err"></div>
+      <div class="btns">
+        <button type="button" id="dlg-cancel" class="ghost">Cancel</button>
+        <button type="submit" class="primary" id="dlg-save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/moderator.js"></script>
+</body>
+</html>

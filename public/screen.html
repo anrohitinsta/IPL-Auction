@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Culah IPL Auction · Big Screen</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    html, body { height: 100%; overflow: hidden; }
+    body { font-size: 1.6vh; }
+
+    /* ---------- full mode ---------- */
+    #full { height: 100vh; display: grid; grid-template-rows: auto 1fr auto; padding: 3vh 3vw; gap: 2.5vh; }
+    #full.with-panel { grid-template-columns: 1fr 26vw; column-gap: 2vw; }
+    #full.with-panel > header, #full.with-panel > footer { grid-column: 1 / -1; }
+    #full header { display: flex; justify-content: space-between; align-items: center; }
+    #full .brand-mark { width: 6vh; height: 6vh; font-size: 2.4vh; border-radius: 1.2vh; }
+    #full .brand-title { font-size: 3.4vh; }
+    #full .brand-sub { font-size: 1.9vh; }
+    #full .pill { font-size: 2.2vh; padding: .8vh 2vh; }
+    #full .pill .dot { width: 1.3vh; height: 1.3vh; }
+
+    .stage { display: flex; flex-direction: column; justify-content: center; gap: 3vh; min-width: 0; position: relative; }
+    .stage .label { font-size: 2.6vh; text-transform: uppercase; letter-spacing: .2em; color: var(--muted); }
+    .stage .pname { font-size: 10vh; font-weight: 900; line-height: 1; letter-spacing: -.01em; overflow-wrap: anywhere; }
+    .stage .pmeta { font-size: 3.2vh; color: var(--muted); margin-top: 1.2vh; }
+    .stage .pmeta b { color: var(--text); }
+    .bidrow { display: flex; align-items: stretch; gap: 2.5vw; }
+    .bidbox { flex: 1; padding: 3vh 2.5vw; border-radius: 2vh; background: rgba(4, 8, 23, .6); border: .25vh solid var(--gold-dim); min-width: 0; }
+    .bidbox .k { font-size: 2.4vh; color: var(--muted); text-transform: uppercase; letter-spacing: .15em; }
+    .bidbox .amt { font-size: 11vh; font-weight: 900; color: var(--gold); line-height: 1.05; }
+    .bidbox .team { font-size: 4.6vh; font-weight: 800; margin-top: .6vh; overflow-wrap: anywhere; }
+    .timerbox { width: 24vh; display: grid; place-items: center; position: relative; }
+    .timerbox svg { width: 24vh; height: 24vh; transform: rotate(-90deg); }
+    .timerbox circle { fill: none; stroke-width: 9; }
+    .timerbox .track { stroke: var(--navy-700); }
+    .timerbox .prog { stroke: var(--gold); stroke-linecap: round; transition: stroke-dashoffset .25s linear, stroke .3s; }
+    .timerbox .t { position: absolute; font-size: 8vh; font-weight: 900; }
+    .timerbox.low .prog { stroke: var(--red); }
+    .timerbox.low .t { color: var(--red); }
+    .history { display: flex; gap: 1vw; flex-wrap: wrap; font-size: 2.3vh; color: var(--muted); min-height: 3vh; }
+    .history span { padding: .5vh 1.2vw; border-radius: 99px; background: rgba(19, 34, 80, .7); border: 1px solid var(--line); }
+
+    .overlay { position: absolute; inset: 0; display: grid; place-items: center; pointer-events: none; }
+    .stamp { text-align: center; padding: 4vh 5vw; border-radius: 3vh; animation: pop .45s cubic-bezier(.2, 1.4, .4, 1); box-shadow: 0 2vh 8vh rgba(0, 0, 0, .55); }
+    .stamp.sold { background: linear-gradient(135deg, #f8c934, #d99a06); color: #1b1300; }
+    .stamp.unsold { background: linear-gradient(135deg, #b42323, #6b1111); color: #fff; }
+    .stamp .big { font-size: 13vh; font-weight: 900; letter-spacing: .06em; line-height: 1; }
+    .stamp .small { font-size: 4.6vh; font-weight: 800; margin-top: 1.5vh; }
+    @keyframes pop { 0% { transform: scale(.4) rotate(-6deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+
+    .panel { border-radius: 2vh; padding: 2.4vh 1.4vw; background: rgba(12, 22, 54, .8); border: 1px solid var(--line); overflow: hidden; display: flex; flex-direction: column; min-height: 0; }
+    .panel h3 { font-size: 2.2vh; color: var(--muted); text-transform: uppercase; letter-spacing: .15em; margin-bottom: 1.5vh; }
+    .panel ul { list-style: none; margin: 0; padding: 0; overflow: hidden; }
+    .panel li { display: flex; justify-content: space-between; gap: 1vw; padding: 1.1vh 0; border-bottom: 1px solid rgba(36, 56, 111, .7); font-size: 2.4vh; }
+    .panel li .n { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .panel li .c { color: var(--muted); font-size: 1.9vh; }
+    .panel li .b { color: var(--gold); font-weight: 800; white-space: nowrap; }
+    .panel li.lead { background: rgba(245, 184, 33, .12); border-radius: 1vh; padding-left: .8vw; padding-right: .8vw; }
+
+    #full footer { display: flex; justify-content: space-between; font-size: 2.2vh; color: var(--muted); }
+
+    .center-msg { text-align: center; }
+    .center-msg .pname { font-size: 8vh; }
+
+    /* ---------- strip mode ---------- */
+    #strip { height: 100vh; display: flex; align-items: center; gap: 2.5vw; padding: 0 2.5vw; background: linear-gradient(90deg, #0c1636, #13214a 60%, #0c1636); border-top: .6vh solid var(--gold); }
+    #strip .s-k { font-size: clamp(11px, 14vh, 1.6vw); color: var(--muted); text-transform: uppercase; letter-spacing: .12em; }
+    #strip .s-player { flex: 1.2; min-width: 0; }
+    #strip .s-player .v { font-size: clamp(18px, 34vh, 4vw); font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.05; }
+    #strip .s-bid { flex: 1; min-width: 0; }
+    #strip .s-bid .v { font-size: clamp(18px, 34vh, 4vw); font-weight: 900; color: var(--gold); white-space: nowrap; line-height: 1.05; }
+    #strip .s-team { flex: 1.35; min-width: 0; }
+    #strip .s-team .v { font-size: clamp(16px, 28vh, 2.5vw); font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.05; }
+    #strip .s-timer { font-size: clamp(22px, 46vh, 5vw); font-weight: 900; min-width: 1.6em; text-align: right; }
+    #strip .s-timer.low { color: var(--red); }
+    #strip.sold { background: linear-gradient(90deg, #d99a06, #f8c934, #d99a06); color: #1b1300; }
+    #strip.sold .s-k, #strip.sold .s-bid .v { color: #3a2a00; }
+    #strip.unsold { background: linear-gradient(90deg, #6b1111, #b42323, #6b1111); }
+  </style>
+</head>
+<body>
+  <div id="full">
+    <header>
+      <div class="brand">
+        <div class="brand-mark">CA</div>
+        <div><div class="brand-title">CULAH IPL AUCTION</div><div class="brand-sub">Commerce Association</div></div>
+      </div>
+      <span id="f-pill" class="pill"><span class="dot"></span><span id="f-phase">…</span></span>
+    </header>
+
+    <main class="stage" id="stage">
+      <div id="f-player-block">
+        <div class="label" id="f-label">Now bidding</div>
+        <div class="pname" id="f-name">—</div>
+        <div class="pmeta" id="f-meta"></div>
+      </div>
+      <div class="bidrow" id="f-bidrow">
+        <div class="bidbox">
+          <div class="k" id="f-bid-k">Current bid</div>
+          <div class="amt num" id="f-amt">—</div>
+          <div class="team" id="f-team"></div>
+        </div>
+        <div class="timerbox" id="f-timerbox">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="track" cx="50" cy="50" r="44"></circle>
+            <circle class="prog" id="f-ring" cx="50" cy="50" r="44" stroke-dasharray="276.46" stroke-dashoffset="0"></circle>
+          </svg>
+          <div class="t num" id="f-timer"></div>
+        </div>
+      </div>
+      <div class="history" id="f-history"></div>
+      <div class="overlay" id="f-overlay" hidden></div>
+    </main>
+
+    <aside class="panel" id="f-panel" hidden>
+      <h3>Team purses</h3>
+      <ul id="f-teams"></ul>
+    </aside>
+
+    <footer>
+      <span id="f-progress"></span>
+      <span id="f-join"></span>
+    </footer>
+  </div>
+
+  <div id="strip" hidden>
+    <div class="s-player"><div class="s-k" id="s-label">Player</div><div class="v" id="s-name">—</div></div>
+    <div class="s-bid"><div class="s-k" id="s-bid-k">Current bid</div><div class="v num" id="s-amt">—</div></div>
+    <div class="s-team"><div class="s-k">Team</div><div class="v" id="s-team">—</div></div>
+    <div class="s-timer num" id="s-timer"></div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/screen.js"></script>
+</body>
+</html>

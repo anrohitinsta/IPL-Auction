@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070d24">
+  <title>Culah IPL Auction · Team</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <style>
+    body { padding: 16px 16px calc(24px + env(safe-area-inset-bottom)); }
+    .wrap { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .join h1 { font-size: 28px; line-height: 1.15; margin: 8px 0 6px; }
+    .join form { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+    .err { color: #fecaca; font-weight: 600; min-height: 1.2em; }
+    .wallet { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 6px 12px; }
+    .wallet > div:first-child { flex: 1 1 150px; min-width: 0; }
+    .wallet > .amount { margin-left: auto; }
+    .wallet .team-name { font-size: 18px; font-weight: 800; word-break: break-word; }
+    .wallet .amount { font-size: 34px; font-weight: 900; color: var(--gold); line-height: 1.05; text-align: right; }
+    .wallet .amount small { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
+    .player-name { font-size: 30px; font-weight: 900; line-height: 1.1; margin: 8px 0 4px; word-break: break-word; }
+    .meta { color: var(--muted); font-size: 15px; }
+    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .high { margin-top: 14px; padding: 14px; border-radius: 12px; background: rgba(4, 8, 23, .55); border: 1px solid var(--line); }
+    .high .amt { font-size: 30px; font-weight: 900; color: var(--gold); }
+    .high.mine { border-color: var(--green); background: rgba(20, 83, 45, .45); }
+    .high .by { font-weight: 700; }
+    .timer { font-size: 28px; font-weight: 900; min-width: 64px; text-align: right; }
+    .timer.low { color: var(--red); }
+    .bar { height: 6px; border-radius: 6px; background: var(--navy-950); overflow: hidden; margin-top: 10px; }
+    .bar > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), var(--gold-2)); transition: width .25s linear; }
+    .bid-input { font-size: 24px; font-weight: 800; min-height: 60px; }
+    .preview { font-size: 14px; color: var(--muted); margin: 6px 2px 0; min-height: 1.2em; }
+    .quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+    .quick button { min-height: 48px; padding: 0 6px; font-size: 15px; }
+    .bid-btn { width: 100%; min-height: 64px; font-size: 24px; letter-spacing: .08em; margin-top: 12px; }
+    .msg { margin-top: 10px; font-weight: 600; min-height: 1.3em; }
+    .msg.error { color: #fecaca; }
+    .msg.ok { color: #bbf7d0; }
+    .banner { text-align: center; padding: 18px; border-radius: 12px; font-size: 22px; font-weight: 900; margin-top: 12px; }
+    .banner.sold { background: linear-gradient(135deg, #14532d, #166534); border: 1px solid var(--green); }
+    .banner.unsold { background: #3b0d0d; border: 1px solid var(--red); }
+    .squad li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(36, 56, 111, .6); gap: 10px; }
+    .squad ul { list-style: none; margin: 8px 0 0; padding: 0; }
+    .squad .empty { color: var(--muted); margin-top: 8px; }
+    h2 { font-size: 16px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="brand-mark">CA</div>
+        <div><div class="brand-title">Culah IPL Auction</div><div class="brand-sub">Commerce Association</div></div>
+      </div>
+      <span id="phase-pill" class="pill"><span class="dot"></span><span id="phase-text">…</span></span>
+    </header>
+
+    <!-- Join -->
+    <section id="join-view" class="card join" hidden>
+      <h1>Enter your team name</h1>
+      <p class="muted">This name will appear on the big screen with every bid you make.</p>
+      <form id="join-form" autocomplete="off">
+        <input id="team-name" maxlength="30" placeholder="e.g. Culah Challengers" required>
+        <button class="primary" type="submit">Join auction</button>
+        <div id="join-err" class="err"></div>
+      </form>
+    </section>
+
+    <!-- Main -->
+    <div id="main-view" hidden>
+      <div class="wrap">
+        <section class="card wallet">
+          <div>
+            <div class="muted" style="font-size:13px">Your team</div>
+            <div id="my-name" class="team-name"></div>
+          </div>
+          <div class="amount num"><span id="my-wallet">—</span><small id="my-wallet-short"></small></div>
+        </section>
+
+        <section class="card">
+          <div class="row">
+            <span id="player-label" class="muted">Now bidding</span>
+            <span id="player-count" class="muted num"></span>
+          </div>
+          <div id="player-name" class="player-name">—</div>
+          <div id="player-meta" class="meta"></div>
+
+          <div id="high-box" class="high">
+            <div class="row">
+              <div>
+                <div class="muted" style="font-size:13px" id="high-label">Highest bid</div>
+                <div id="high-amt" class="amt num">—</div>
+                <div id="high-by" class="by"></div>
+              </div>
+              <div id="timer" class="timer num"></div>
+            </div>
+            <div class="bar"><div id="timer-bar"></div></div>
+          </div>
+          <div id="result-banner" class="banner" hidden></div>
+        </section>
+
+        <section id="bid-card" class="card">
+          <label for="bid-amount">Your bid (₹)</label>
+          <input id="bid-amount" class="bid-input num" type="number" inputmode="numeric" min="1" step="1" placeholder="Enter amount">
+          <div id="bid-preview" class="preview"></div>
+          <div class="quick">
+            <button type="button" id="q-min">Min bid</button>
+            <button type="button" id="q-inc1">+1 step</button>
+            <button type="button" id="q-inc5">+5 steps</button>
+          </div>
+          <button id="bid-btn" class="primary bid-btn" type="button">BID</button>
+          <div id="bid-msg" class="msg"></div>
+        </section>
+
+        <section class="card squad">
+          <div class="row"><h2>Your squad</h2><span id="squad-count" class="muted num"></span></div>
+          <ul id="squad"></ul>
+          <div id="squad-empty" class="empty">No players bought yet.</div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/common.js"></script>
+  <script src="/js/team.js"></script>
+</body>
+</html>
