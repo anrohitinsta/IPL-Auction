@@ -5,46 +5,69 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#070d24">
   <title>Culah IPL Auction · Team</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cpath d=%27M32 2 60 12v26L32 62 4 38V12z%27 fill=%27%23f6b81c%27/%3E%3Ctext x=%2732%27 y=%2740%27 font-family=%27Arial%27 font-weight=%27900%27 font-size=%2722%27 text-anchor=%27middle%27 fill=%27%23140c00%27%3ECA%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="/css/style.css">
   <style>
-    body { padding: 16px 16px calc(24px + env(safe-area-inset-bottom)); }
+    body { padding: 14px 14px calc(24px + env(safe-area-inset-bottom)); }
     .wrap { max-width: 520px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
     header { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-    .join h1 { font-size: 28px; line-height: 1.15; margin: 8px 0 6px; }
-    .join form { display: flex; flex-direction: column; gap: 12px; margin-top: 12px; }
+    header .brand-title { font-size: 18px; }
+    header .brand { min-width: 0; }
+    @media (max-width: 420px) { header .brand-sub { letter-spacing: .12em; font-size: 10px; } header .brand-title { font-size: 16px; } header .pill { font-size: 13px; } }
+    .join h1 { font-size: 32px; line-height: 1.05; margin: 6px 0 8px; }
+    .join form { display: flex; flex-direction: column; gap: 12px; margin-top: 14px; }
     .err { color: #fecaca; font-weight: 600; min-height: 1.2em; }
-    .wallet { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 6px 12px; }
+
+    /* team purse plate */
+    .wallet { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 6px 12px; border-top-color: var(--orange); }
     .wallet > div:first-child { flex: 1 1 150px; min-width: 0; }
     .wallet > .amount { margin-left: auto; }
-    .wallet .team-name { font-size: 18px; font-weight: 800; word-break: break-word; }
-    .wallet .amount { font-size: 34px; font-weight: 900; color: var(--gold); line-height: 1.05; text-align: right; }
-    .wallet .amount small { display: block; font-size: 13px; color: var(--muted); font-weight: 600; }
-    .player-name { font-size: 30px; font-weight: 900; line-height: 1.1; margin: 8px 0 4px; word-break: break-word; }
-    .meta { color: var(--muted); font-size: 15px; }
+    .wallet .k { font-family: var(--display); font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+    .wallet .team-name { font-family: var(--display); font-size: 26px; font-weight: 900; text-transform: uppercase; letter-spacing: .02em; line-height: 1.05; word-break: break-word; margin-top: 2px; }
+    .wallet .amount { font-family: var(--display); font-size: 38px; font-weight: 900; line-height: 1; text-align: right; color: var(--gold-2); }
+    .wallet .amount small { display: block; font-family: var(--font); font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: .12em; text-transform: uppercase; margin-top: 4px; }
+
+    /* player on the block */
     .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .high { margin-top: 14px; padding: 14px; border-radius: 12px; background: rgba(4, 8, 23, .55); border: 1px solid var(--line); }
-    .high .amt { font-size: 30px; font-weight: 900; color: var(--gold); }
-    .high.mine { border-color: var(--green); background: rgba(20, 83, 45, .45); }
-    .high .by { font-weight: 700; }
-    .timer { font-size: 28px; font-weight: 900; min-width: 64px; text-align: right; }
-    .timer.low { color: var(--red); }
-    .bar { height: 6px; border-radius: 6px; background: var(--navy-950); overflow: hidden; margin-top: 10px; }
-    .bar > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--gold), var(--gold-2)); transition: width .25s linear; }
-    .bid-input { font-size: 24px; font-weight: 800; min-height: 60px; }
-    .preview { font-size: 14px; color: var(--muted); margin: 6px 2px 0; min-height: 1.2em; }
+    #player-count { font-family: var(--display); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 14px; }
+    .player-name { font-family: var(--display); font-size: 38px; font-weight: 900; line-height: 1; text-transform: uppercase; margin: 10px 0 8px; word-break: break-word; }
+    .meta { color: var(--muted); font-size: 15px; font-weight: 600; letter-spacing: .03em; }
+    .high {
+      margin-top: 14px; padding: 14px 16px; background: rgba(3, 6, 26, .7); border: 1px solid rgba(246, 184, 28, .35); border-left: 5px solid var(--gold);
+      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+    }
+    .high .k, #high-label { font-family: var(--display); letter-spacing: .16em; text-transform: uppercase; font-weight: 700; }
+    .high .amt { font-family: var(--display); font-size: clamp(26px, 8.5vw, 40px); font-weight: 900; line-height: 1.05; color: var(--gold-2); }
+    .high.mine { border-color: rgba(34, 197, 94, .6); border-left-color: var(--green); background: rgba(10, 60, 30, .65); }
+    .high .by { font-family: var(--display); font-weight: 800; font-size: 19px; text-transform: uppercase; letter-spacing: .03em; }
+    .timer { font-family: var(--display); font-size: clamp(26px, 8.5vw, 40px); font-weight: 900; min-width: 56px; text-align: right; flex: none; }
+    .high .row > div:first-child { min-width: 0; }
+    .timer.low { color: #ff6b6b; }
+    .bar { height: 6px; background: rgba(120, 150, 255, .15); overflow: hidden; margin-top: 12px; }
+    .bar > div { height: 100%; width: 0; background: linear-gradient(90deg, var(--orange), var(--gold-2)); transition: width .25s linear; box-shadow: 0 0 10px var(--gold); }
+
+    /* bid paddle */
+    .bid-input { font-family: var(--display); font-size: 30px; font-weight: 800; min-height: 62px; letter-spacing: .03em; }
+    .preview { font-size: 14px; color: var(--gold-2); margin: 6px 2px 0; min-height: 1.2em; font-weight: 600; }
     .quick { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
     .quick button { min-height: 48px; padding: 0 6px; font-size: 15px; }
-    .bid-btn { width: 100%; min-height: 64px; font-size: 24px; letter-spacing: .08em; margin-top: 12px; }
+    .bid-btn { width: 100%; min-height: 72px; font-size: 32px !important; font-weight: 900 !important; letter-spacing: .3em !important; margin-top: 12px; padding-left: .3em; }
     .msg { margin-top: 10px; font-weight: 600; min-height: 1.3em; }
     .msg.error { color: #fecaca; }
     .msg.ok { color: #bbf7d0; }
-    .banner { text-align: center; padding: 18px; border-radius: 12px; font-size: 22px; font-weight: 900; margin-top: 12px; }
-    .banner.sold { background: linear-gradient(135deg, #14532d, #166534); border: 1px solid var(--green); }
-    .banner.unsold { background: #3b0d0d; border: 1px solid var(--red); }
-    .squad li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid rgba(36, 56, 111, .6); gap: 10px; }
+    .banner {
+      text-align: center; padding: 16px; margin-top: 12px; font-family: var(--display); font-size: 28px; font-weight: 900; letter-spacing: .06em; text-transform: uppercase;
+      clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    }
+    .banner.sold { background: var(--gold-metal); color: #1d1200; }
+    .banner.unsold { background: linear-gradient(90deg, #7a1010, #c42727); color: #fff; }
+
+    /* squad */
     .squad ul { list-style: none; margin: 8px 0 0; padding: 0; }
+    .squad li { display: flex; justify-content: space-between; padding: 10px 10px; gap: 10px; border-bottom: 1px solid rgba(120, 150, 255, .14); }
+    .squad li:nth-child(odd) { background: rgba(255, 255, 255, .03); }
     .squad .empty { color: var(--muted); margin-top: 8px; }
-    h2 { font-size: 16px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    h2 { font-size: 17px; text-transform: uppercase; letter-spacing: .14em; color: var(--gold-2); }
   </style>
 </head>
 <body>
@@ -73,7 +96,7 @@
       <div class="wrap">
         <section class="card wallet">
           <div>
-            <div class="muted" style="font-size:13px">Your team</div>
+            <div class="k">Your team</div>
             <div id="my-name" class="team-name"></div>
           </div>
           <div class="amount num"><span id="my-wallet">—</span><small id="my-wallet-short"></small></div>
@@ -81,7 +104,7 @@
 
         <section class="card">
           <div class="row">
-            <span id="player-label" class="muted">Now bidding</span>
+            <span id="player-label" class="tag-label">Now bidding</span>
             <span id="player-count" class="muted num"></span>
           </div>
           <div id="player-name" class="player-name">—</div>
