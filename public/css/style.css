@@ -3,14 +3,7 @@
    Animated 3D stage (js/stage-bg.js) behind frosted-glass panels, gold accents.
    ========================================================================== */
 
-@font-face { font-family: "Barlow Condensed"; font-weight: 600; font-display: swap; src: url("/fonts/barlow-condensed-600.woff2") format("woff2"); }
-@font-face { font-family: "Barlow Condensed"; font-weight: 700; font-display: swap; src: url("/fonts/barlow-condensed-700.woff2") format("woff2"); }
-@font-face { font-family: "Barlow Condensed"; font-weight: 800; font-display: swap; src: url("/fonts/barlow-condensed-800.woff2") format("woff2"); }
-@font-face { font-family: "Barlow Condensed"; font-weight: 900; font-display: swap; src: url("/fonts/barlow-condensed-900.woff2") format("woff2"); }
-@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("/fonts/barlow-400.woff2") format("woff2"); }
-@font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url("/fonts/barlow-500.woff2") format("woff2"); }
-@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("/fonts/barlow-600.woff2") format("woff2"); }
-@font-face { font-family: "Barlow"; font-weight: 700; font-display: swap; src: url("/fonts/barlow-700.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 100 900; font-style: normal; font-display: swap; src: url("/fonts/inter-var.woff2") format("woff2"); }
 
 :root {
   --bg: #040823;
@@ -37,8 +30,8 @@
   --radius: 18px;
   --radius-sm: 12px;
   --shadow: 0 24px 60px -12px rgba(0, 0, 0, .65), 0 2px 0 rgba(255, 255, 255, .04) inset;
-  --font: "Barlow", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
-  --display: "Barlow Condensed", "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+  --font: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+  --display: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
   --gold-metal: linear-gradient(180deg, #fff6d6 0%, #ffd56b 28%, #f5b82a 58%, #c98a0a 85%, #e9a91f 100%);
 }
 
@@ -50,40 +43,34 @@ body {
   color: var(--text);
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
+  font-feature-settings: "cv11", "ss01";
   position: relative;
   isolation: isolate;
   background: radial-gradient(120% 90% at 50% 0%, #12236e 0%, #081242 45%, #02040f 100%) fixed; /* shown until the 3D stage paints */
 }
 canvas.stage-bg { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: -2; pointer-events: none; display: block; }
-/* fine film grain: hides gradient banding and gives a premium, photographic finish */
-.stage-grain {
-  position: fixed; inset: 0; z-index: -1; pointer-events: none; opacity: .09; mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
 canvas.stage-fx { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 50; pointer-events: none; }
 
 [hidden] { display: none !important; }
 a { color: var(--gold-2); }
-h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 800; letter-spacing: .01em; }
+h1, h2, h3 { margin: 0; font-family: var(--display); font-weight: 700; letter-spacing: -.02em; }
 .muted { color: var(--muted); }
 .gold { color: var(--gold); }
 .num { font-variant-numeric: tabular-nums; }
 
 .gold-text {
-  background: linear-gradient(100deg, #e9a91f 0%, #ffd56b 30%, #fff6d6 45%, #ffd56b 60%, #e9a91f 100%);
-  background-size: 250% 100%;
+  background: linear-gradient(180deg, #ffe7a3 0%, #f5c04a 55%, #e0a22a 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
-  animation: shine 5s ease-in-out infinite;
-  filter: drop-shadow(0 4px 18px rgba(245, 184, 42, .28));
 }
 @keyframes shine { 0%, 100% { background-position: 100% 0; } 50% { background-position: 0 0; } }
 
 /* ---------- controls ---------- */
 button, .btn {
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 15px;
-  letter-spacing: .02em;
+  letter-spacing: -.005em;
   min-height: 48px;
   padding: 0 18px;
   border-radius: var(--radius-sm);
@@ -144,7 +131,7 @@ label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px
 
 .pill {
   display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; flex: none;
-  padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
   background: rgba(255, 255, 255, .08); border: 1px solid var(--edge); color: var(--text);
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
@@ -162,13 +149,13 @@ label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px
 .brand-mark {
   width: 42px; height: 42px; display: grid; place-items: center; flex: none; border-radius: 12px;
   background: var(--gold-metal); color: #241600;
-  font-family: var(--display); font-weight: 900; font-size: 17px; letter-spacing: .02em;
+  font-family: var(--display); font-weight: 800; font-size: 15px; letter-spacing: -.02em;
   box-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 8px 24px -6px rgba(245, 184, 42, .6);
 }
-.brand-title { font-family: var(--display); font-weight: 800; font-size: 20px; letter-spacing: .02em; line-height: 1.05; }
+.brand-title { font-family: var(--display); font-weight: 700; font-size: 17px; letter-spacing: -.01em; line-height: 1.15; }
 .brand-sub { font-size: 12px; color: var(--muted); letter-spacing: .04em; font-weight: 500; }
 
-.tag-label { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: .14em; color: var(--gold-2); font-size: 12px; }
+.tag-label { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: var(--gold-2); font-size: 12px; }
 .tag-label::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold); }
 
 /* ---------- feedback ---------- */

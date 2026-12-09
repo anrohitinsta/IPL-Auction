@@ -1,6 +1,6 @@
 /* Animated page background.
    Two styles:
-     aurora (default) — slow-flowing blue / violet / gold light, soft and grainy
+     aurora (default) — calm navy with soft, slowly drifting blue and gold glow
      bokeh            — out-of-focus stadium floodlights drifting in depth
    Pick one with ?bg=bokeh in the address, or change DEFAULT below.
    window.StageBG.burst() throws a shower of gold (used on SOLD). */
@@ -18,10 +18,7 @@
   document.body.prepend(bg);
   const g = bg.getContext('2d');
 
-  // Grain overlay (static) and an effects canvas for the SOLD burst.
-  const grain = document.createElement('div');
-  grain.className = 'stage-grain';
-  document.body.prepend(grain);
+  // Effects canvas for the SOLD burst.
   const fx = document.createElement('canvas');
   fx.className = 'stage-fx';
   document.body.appendChild(fx);
@@ -53,49 +50,35 @@
   }
   const SPARK = sprite('255,210,110', 48, false);
 
-  // ---------- AURORA ----------
-  // Big soft blobs, each wandering on its own slow Lissajous path.
+  // ---------- AURORA (clean) ----------
+  // Deep navy with two or three very soft glows drifting slowly. Calm, not busy.
   const BLOBS = [
-    { c: '36,64,255', a: 0.85, r: 0.62, x: 0.18, y: 0.22, ax: 0.16, ay: 0.12, sx: 0.041, sy: 0.033, p: 0.0 },
-    { c: '96,46,230', a: 0.7, r: 0.55, x: 0.82, y: 0.18, ax: 0.14, ay: 0.14, sx: 0.029, sy: 0.047, p: 1.3 },
-    { c: '255,168,36', a: 0.42, r: 0.48, x: 0.62, y: 0.9, ax: 0.22, ay: 0.08, sx: 0.035, sy: 0.026, p: 2.1 },
-    { c: '0,140,255', a: 0.5, r: 0.45, x: 0.45, y: 0.55, ax: 0.25, ay: 0.18, sx: 0.022, sy: 0.031, p: 3.7 },
-    { c: '210,60,160', a: 0.28, r: 0.4, x: 0.1, y: 0.85, ax: 0.12, ay: 0.1, sx: 0.038, sy: 0.044, p: 5.0 },
-    { c: '255,205,110', a: 0.22, r: 0.32, x: 0.9, y: 0.6, ax: 0.1, ay: 0.16, sx: 0.047, sy: 0.025, p: 4.2 },
+    { c: '40,72,230', a: 0.55, r: 0.75, x: 0.2, y: 0.05, ax: 0.1, ay: 0.06, s: 0.012, p: 0.0 },
+    { c: '70,52,200', a: 0.28, r: 0.6, x: 0.85, y: 0.1, ax: 0.08, ay: 0.08, s: 0.009, p: 2.0 },
+    { c: '235,165,50', a: 0.16, r: 0.55, x: 0.7, y: 1.05, ax: 0.12, ay: 0.04, s: 0.010, p: 4.0 },
   ];
   function drawAurora(t) {
     const w = bg.width, h = bg.height, m = Math.max(w, h);
     g.globalCompositeOperation = 'source-over';
-    g.fillStyle = '#030620';
+    const base = g.createLinearGradient(0, 0, 0, h);
+    base.addColorStop(0, '#071036');
+    base.addColorStop(0.6, '#050a26');
+    base.addColorStop(1, '#03051a');
+    g.fillStyle = base;
     g.fillRect(0, 0, w, h);
     g.globalCompositeOperation = 'lighter';
     for (const b of BLOBS) {
-      const x = (b.x + Math.sin(t * b.sx * 6.283 + b.p) * b.ax) * w;
-      const y = (b.y + Math.cos(t * b.sy * 6.283 + b.p * 1.7) * b.ay) * h;
-      const r = b.r * m * (1 + Math.sin(t * 0.07 + b.p) * 0.12);
+      const x = (b.x + Math.sin(t * b.s * 6.283 + b.p) * b.ax) * w;
+      const y = (b.y + Math.cos(t * b.s * 0.8 * 6.283 + b.p) * b.ay) * h;
+      const r = b.r * m;
       const gr = g.createRadialGradient(x, y, 0, x, y, r);
       gr.addColorStop(0, `rgba(${b.c},${b.a})`);
-      gr.addColorStop(0.5, `rgba(${b.c},${b.a * 0.35})`);
+      gr.addColorStop(0.55, `rgba(${b.c},${b.a * 0.25})`);
       gr.addColorStop(1, `rgba(${b.c},0)`);
       g.fillStyle = gr;
       g.fillRect(0, 0, w, h);
     }
-    // slow diagonal sheen sweeping across, like light catching glass
-    const sweep = ((t * 0.035) % 1.6) - 0.3;
-    const sg = g.createLinearGradient(w * (sweep - 0.25), 0, w * (sweep + 0.25), h);
-    sg.addColorStop(0, 'rgba(255,230,170,0)');
-    sg.addColorStop(0.5, 'rgba(255,230,170,.06)');
-    sg.addColorStop(1, 'rgba(255,230,170,0)');
-    g.fillStyle = sg;
-    g.fillRect(0, 0, w, h);
-    // keep the lower part darker so text stays readable
     g.globalCompositeOperation = 'source-over';
-    const v = g.createLinearGradient(0, 0, 0, h);
-    v.addColorStop(0, 'rgba(2,3,16,.15)');
-    v.addColorStop(0.6, 'rgba(2,3,16,.25)');
-    v.addColorStop(1, 'rgba(2,3,16,.6)');
-    g.fillStyle = v;
-    g.fillRect(0, 0, w, h);
   }
 
   // ---------- BOKEH ----------
@@ -191,7 +174,7 @@
 
   function loop(now) {
     if (running) raf = requestAnimationFrame(loop);
-    const minGap = sparks.length ? 0 : (small ? 40 : 24); // calm background: 25–40 fps is plenty
+    const minGap = sparks.length ? 0 : (MODE === 'aurora' ? 66 : (small ? 40 : 24)); // slow drift needs few frames
     if (now - last < minGap) return;
     const dt = Math.min(0.06, (now - last) / 1000);
     last = now;

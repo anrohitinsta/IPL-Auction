@@ -20,10 +20,10 @@
     #full header .pill .dot { width: 1.2vh; height: 1.2vh; }
     #full .brand { gap: 1.4vh; }
     #full .brand-mark { width: 5.6vh; height: 5.6vh; font-size: 2.3vh; border-radius: 1.5vh; }
-    #full .brand-title { font-size: 3vh; }
+    #full .brand-title { font-size: 2.5vh; }
     #full .brand-sub { font-size: 1.6vh; }
     .event-title { text-align: center; }
-    .event-title .t1 { font-family: var(--display); font-weight: 700; font-size: 2.6vh; letter-spacing: .5em; padding-left: .5em; text-transform: uppercase; color: var(--gold-3); }
+    .event-title .t1 { font-family: var(--display); font-weight: 600; font-size: 1.7vh; letter-spacing: .38em; padding-left: .38em; text-transform: uppercase; color: var(--gold-3); }
     .event-title .t2 { margin: 1vh auto 0; height: 1px; width: 26vh; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
 
     /* the stage has real perspective so cards sit in 3D space */
@@ -68,23 +68,23 @@
       box-shadow: inset 0 1.2vh 3vh rgba(255, 255, 255, .12), inset 0 -2vh 4vh rgba(0, 0, 0, .5);
     }
     @keyframes turn { to { transform: rotate(360deg); } }
-    .avatar span { position: relative; z-index: 1; font-family: var(--display); font-weight: 800; font-size: 8.6vh; letter-spacing: .02em; text-shadow: 0 .6vh 2vh rgba(0, 0, 0, .5); }
+    .avatar span { position: relative; z-index: 1; font-family: var(--display); font-weight: 700; font-size: 7vh; letter-spacing: -.03em; text-shadow: 0 .6vh 2vh rgba(0, 0, 0, .5); }
 
     .pinfo { min-width: 0; transform: translateZ(30px); }
     .stage .label { font-size: 1.9vh; }
     .stage .pname {
-      font-family: var(--display); font-size: 10.5vh; font-weight: 800; line-height: .98; letter-spacing: .005em;
+      font-family: var(--display); font-size: 8.2vh; font-weight: 700; line-height: 1.02; letter-spacing: -.03em;
       overflow-wrap: anywhere; margin-top: 1.2vh;
       background: linear-gradient(180deg, #ffffff 30%, #c9d4ff); -webkit-background-clip: text; background-clip: text; color: transparent;
       filter: drop-shadow(0 .6vh 2vh rgba(0, 0, 0, .45));
     }
     .stage .pmeta { display: flex; flex-wrap: wrap; gap: 1.2vh; margin-top: 2.4vh; }
     .chip {
-      font-weight: 600; font-size: 2.2vh; letter-spacing: .02em; padding: .9vh 2vh; border-radius: 999px;
+      font-weight: 500; font-size: 1.9vh; letter-spacing: 0; padding: .9vh 2vh; border-radius: 999px;
       background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .16);
     }
     .chip.base { background: linear-gradient(180deg, rgba(255, 213, 107, .26), rgba(245, 184, 42, .1)); border-color: rgba(255, 213, 107, .6); color: var(--gold-3); }
-    .chip.base b { color: #fff; font-weight: 700; }
+    .chip.base b { color: #fff; font-weight: 600; }
     .lot { position: absolute; top: 3vh; right: 3.4vw; font-size: 1.8vh; letter-spacing: .14em; color: var(--muted); text-transform: uppercase; font-weight: 600; transform: translateZ(20px); }
     .lot b { color: var(--gold-2); font-size: 2.4vh; }
 
@@ -92,13 +92,13 @@
     .bidrow { display: flex; align-items: stretch; gap: 2vw; transform: rotateX(4deg); transform-origin: 50% 0; transition: opacity .4s; }
     .bidbox { flex: 1; min-width: 0; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2vw; padding: 3vh 3vw; }
     .bidbox .k { font-size: 1.9vh; }
-    .bidbox .amt { font-family: var(--display); font-size: 12.5vh; font-weight: 800; line-height: 1; margin-top: .8vh; white-space: nowrap; display: inline-block; }
-    .bidbox .amt .u { font-size: .4em; margin-left: .2em; letter-spacing: .04em; }
+    .bidbox .amt { font-family: var(--display); font-size: 10vh; font-weight: 700; line-height: 1; letter-spacing: -.035em; margin-top: .8vh; white-space: nowrap; display: inline-block; }
+    .bidbox .amt .u { font-size: .36em; margin-left: .25em; letter-spacing: 0; font-weight: 600; }
     .bidbox .full { font-size: 2vh; color: var(--muted); margin-top: .6vh; }
     .paddle { text-align: right; min-width: 0; max-width: 32vw; }
     .paddle .pk { font-size: 1.7vh; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
     .bidbox .team {
-      display: inline-block; margin-top: 1.2vh; font-family: var(--display); font-size: 4.8vh; font-weight: 800; letter-spacing: .01em; line-height: 1.05;
+      display: inline-block; margin-top: 1.2vh; font-family: var(--display); font-size: 3.6vh; font-weight: 650; letter-spacing: -.015em; line-height: 1.1;
       overflow-wrap: anywhere; padding: 1.2vh 2.8vh; border-radius: 2vh;
       background: linear-gradient(135deg, #ff5d3a, #e0262f 60%, #b5122a); color: #fff;
       box-shadow: 0 2vh 5vh -1.5vh rgba(240, 69, 69, .7), inset 0 1px 0 rgba(255, 255, 255, .35);
@@ -111,7 +111,7 @@
     .timerbox circle { fill: none; stroke-width: 6; }
     .timerbox .track { stroke: rgba(255, 255, 255, .1); }
     .timerbox .prog { stroke: url(#tg); stroke-linecap: round; transition: stroke-dashoffset .25s linear; }
-    .timerbox .t { position: absolute; font-family: var(--display); font-size: 8vh; font-weight: 800; line-height: 1; }
+    .timerbox .t { position: absolute; font-family: var(--display); font-size: 6.4vh; font-weight: 700; letter-spacing: -.03em; line-height: 1; }
     .timerbox .tl { position: absolute; bottom: 7.4vh; font-size: 1.4vh; letter-spacing: .3em; color: var(--muted); font-weight: 600; }
     .timerbox.low .prog { stroke: var(--red); }
     .timerbox.low svg { filter: drop-shadow(0 0 2vh rgba(240, 69, 69, .7)); }
@@ -122,7 +122,7 @@
     .history::before { content: "Bid trail"; font-size: 1.7vh; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-right: .6vw; }
     .history:empty::before { content: ""; }
     .history span {
-      font-weight: 600; padding: .8vh 1.8vh; border-radius: 999px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12);
+      font-weight: 500; padding: .8vh 1.8vh; border-radius: 999px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12);
       -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); animation: pop .5s cubic-bezier(.2, 1.4, .4, 1);
     }
     .history span:first-child { border-color: rgba(255, 213, 107, .5); color: var(--gold-3); }
@@ -147,14 +147,14 @@
     .stamp.unsold .gavel { fill: #ff8d8d; filter: drop-shadow(0 0 2vh rgba(240, 69, 69, .6)); }
     @keyframes knock { 0% { transform: rotate(-40deg); } 55% { transform: rotate(12deg); } 100% { transform: rotate(0); } }
     .stamp .big {
-      font-family: var(--display); font-size: 19vh; font-weight: 900; letter-spacing: .1em; line-height: .95; padding-left: .1em;
-      background: linear-gradient(100deg, #e9a91f 0%, #ffd56b 30%, #fff6d6 45%, #ffd56b 60%, #e9a91f 100%); background-size: 250% 100%;
-      -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 3s ease-in-out infinite;
+      font-family: var(--display); font-size: 15vh; font-weight: 800; letter-spacing: -.03em; line-height: 1;
+      background: linear-gradient(180deg, #fff0c2 0%, #f5c04a 55%, #d99a1f 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
       filter: drop-shadow(0 1vh 3vh rgba(245, 184, 42, .45));
     }
-    .stamp.unsold .big { font-size: 15vh; background: linear-gradient(180deg, #ffb3b3, #ff4d4d 60%, #c21f1f); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 1vh 3vh rgba(240, 69, 69, .45)); }
-    .stamp .small { margin-top: 2.6vh; font-size: 3.4vh; font-weight: 600; color: #e6ebff; }
-    .stamp .small b { font-family: var(--display); font-size: 1.35em; font-weight: 800; color: #fff; }
+    .stamp.unsold .big { font-size: 12vh; background: linear-gradient(180deg, #ffb3b3, #ff4d4d 60%, #c21f1f); -webkit-background-clip: text; background-clip: text; filter: drop-shadow(0 1vh 3vh rgba(240, 69, 69, .45)); }
+    .stamp .small { margin-top: 2.4vh; font-size: 2.8vh; font-weight: 500; color: #dfe5ff; }
+    .stamp .small b { font-weight: 700; color: #fff; }
     .stamp .small b.g { color: var(--gold-2); }
 
     /* purse leaderboard */
@@ -168,9 +168,9 @@
       background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .08); transition: background .4s, border-color .4s;
     }
     .panel li::before { content: counter(rank); display: grid; place-items: center; width: 3.4vh; height: 3.4vh; border-radius: 50%; background: rgba(255, 255, 255, .08); font-weight: 700; font-size: 1.7vh; color: var(--muted); }
-    .panel li .n { font-weight: 700; font-size: 2.3vh; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .panel li .n { font-weight: 600; font-size: 2vh; letter-spacing: -.01em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .panel li .c { color: var(--muted); font-size: 1.6vh; }
-    .panel li .b { font-family: var(--display); color: var(--gold-2); font-weight: 800; font-size: 2.9vh; white-space: nowrap; }
+    .panel li .b { font-family: var(--display); color: var(--gold-2); font-weight: 700; font-size: 2.3vh; letter-spacing: -.02em; white-space: nowrap; }
     .panel li.lead { background: linear-gradient(90deg, rgba(245, 184, 42, .28), rgba(245, 184, 42, .06)); border-color: rgba(255, 213, 107, .55); box-shadow: 0 0 3vh rgba(245, 184, 42, .2); }
     .panel li.lead::before { background: var(--gold-metal); color: #241600; }
 
@@ -181,7 +181,7 @@
     .center-msg { text-align: center; align-items: center; }
     .center-msg .player-card { grid-template-columns: 1fr; padding: 7vh 7vw; }
     .center-msg .avatar, .center-msg .lot { display: none; }
-    .center-msg .pname { font-size: 10vh; }
+    .center-msg .pname { font-size: 8vh; }
     .center-msg .pmeta { justify-content: center; }
 
     /* ================= STRIP MODE (lower third) ================= */
@@ -195,13 +195,13 @@
     }
     #strip .s-k { font-weight: 700; font-size: clamp(10px, 13vh, 1.2vw); color: var(--muted); text-transform: uppercase; letter-spacing: .14em; }
     #strip .s-player { flex: 1.3; }
-    #strip .s-player .v { font-family: var(--display); font-size: clamp(18px, 36vh, 3.6vw); font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.05; }
+    #strip .s-player .v { font-family: var(--display); font-size: clamp(18px, 36vh, 3.6vw); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.05; }
     #strip .s-bid { flex: 1; }
-    #strip .s-bid .v { font-family: var(--display); font-size: clamp(18px, 36vh, 3.6vw); font-weight: 800; color: var(--gold-2); white-space: nowrap; line-height: 1.05; }
+    #strip .s-bid .v { font-family: var(--display); font-size: clamp(18px, 36vh, 3.6vw); font-weight: 700; color: var(--gold-2); white-space: nowrap; line-height: 1.05; }
     #strip .s-team { flex: 1.2; background: linear-gradient(135deg, #ff5d3a, #e0262f 60%, #b5122a) !important; border-color: rgba(255, 180, 160, .4) !important; }
     #strip .s-team .s-k { color: #ffe1d6; }
-    #strip .s-team .v { font-family: var(--display); font-size: clamp(16px, 30vh, 2.8vw); font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.05; }
-    #strip .s-timer { flex: none; align-items: center; font-family: var(--display); font-size: clamp(22px, 46vh, 4.4vw); font-weight: 800; min-width: 2.4em; }
+    #strip .s-team .v { font-family: var(--display); font-size: clamp(16px, 30vh, 2.8vw); font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.05; }
+    #strip .s-timer { flex: none; align-items: center; font-family: var(--display); font-size: clamp(22px, 46vh, 4.4vw); font-weight: 700; min-width: 2.4em; }
     #strip .s-timer.low { color: #ff7070; }
     #strip.sold .s-bid { background: var(--gold-metal) !important; }
     #strip.sold .s-bid .v, #strip.sold .s-bid .s-k { color: #241600; }
