@@ -66,9 +66,17 @@
     tick();
   }
 
+  let prevPlayerKey;
   function renderFull() {
     const s = state;
     const p = s.player;
+    // swing the player card in (3D) whenever a new player comes up
+    const playerKey = p ? p.id : 'none:' + s.phase;
+    if (playerKey !== prevPlayerKey) {
+      const card = $('#f-player-block');
+      card.classList.remove('enter'); void card.offsetWidth; card.classList.add('enter');
+      prevPlayerKey = playerKey;
+    }
     $('#f-pill').className = 'pill ' + s.phase;
     $('#f-phase').textContent = Culah.phaseLabel(s.phase);
 
@@ -122,8 +130,11 @@
       if (key !== prevResultKey) {
         overlay.className = 'overlay ' + r.type;
         overlay.innerHTML = r.type === 'sold'
-          ? `<div class="rays"></div><div class="stamp sold">${GAVEL}<div class="big">SOLD</div><br><div class="small">to <b>${esc(r.teamName)}</b> for <b>${short(r.price)}</b></div></div>`
-          : `<div class="rays"></div><div class="stamp unsold">${GAVEL}<div class="big">UNSOLD</div><br><div class="small">${esc(r.playerName)}</div></div>`;
+          ? `<div class="stamp sold">${GAVEL}<div class="big">SOLD</div><div class="small">to <b>${esc(r.teamName)}</b> for <b class="g">${short(r.price)}</b></div></div>`
+          : `<div class="stamp unsold">${GAVEL}<div class="big">UNSOLD</div><div class="small">${esc(r.playerName)}</div></div>`;
+        if (r.type === 'sold' && prevResultKey !== undefined && window.StageBG) {
+          setTimeout(() => window.StageBG.burst(), 350); // gold shower as the gavel lands
+        }
         prevResultKey = key;
       }
       overlay.hidden = false;
